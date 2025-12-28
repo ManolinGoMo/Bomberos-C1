@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Bomberos - Consorcio Provincial de Málaga</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+h1 {
+  text-align: center;
+  color: #c00000;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #c00000;
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+button {
+  font-size: 20px;
+  padding: 18px 24px;
+  width: 100%;
+  margin: 12px 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+#inicio button {
+  background-color: #c00000;
+  color: white;
+}
+
+#inicio button:hover {
+  background-color: #a00000;
+}
+
+#inicio button:nth-child(2) {
+  background-color: #0070c0;
+}
+
+#inicio button:nth-child(2):hover {
+  background-color: #005090;
+}
+
+#inicio button:nth-child(3) {
+  background-color: #28a745;
+}
+
+#inicio button:nth-child(3):hover {
+  background-color: #218838;
+}
+
+.pregunta {
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  border-left: 5px solid #c00000;
+}
+
+.numero-pregunta {
+  display: inline-block;
+  background-color: #c00000;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 4px;
+  margin-right: 10px;
+  font-weight: bold;
+  min-width: 40px;
+  text-align: center;
+}
+
+.respuesta {
+  display: block;
+  margin: 12px 0;
+  padding: 12px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid #e0e0e0;
+}
+
+.respuesta:hover {
+  background-color: #f0f5ff;
+  border-color: #c00000;
+}
+
+.respuesta input {
+  margin-right: 12px;
+  transform: scale(1.3);
+}
+
+.correcta {
+  color: #28a745;
+  font-weight: bold;
+  padding: 10px;
+  background-color: #e8f5e9;
+  border-radius: 5px;
+  margin-top: 10px;
+  border-left: 4px solid #28a745;
+}
+
+.incorrecta {
+  color: #dc3545;
+  font-weight: bold;
+  padding: 10px;
+  background-color: #fdecea;
+  border-radius: 5px;
+  margin-top: 10px;
+  border-left: 4px solid #dc3545;
+}
+
+.volver {
+  background-color: #6c757d;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.volver:hover {
+  background-color: #5a6268;
+}
+
+.resultado-final {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 25px;
+  margin: 30px 0;
+  border-radius: 10px;
+  background-color: #e9f7fe;
+  border: 3px solid #0070c0;
+}
+
+.progreso {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  text-align: center;
+  font-weight: bold;
+  color: #c00000;
+  font-size: 20px;
+}
+
+.contador {
+  display: inline-block;
+  background-color: #c00000;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  margin-left: 10px;
+}
+
+.instrucciones {
+  background-color: #e9f7fe;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  font-size: 16px;
+  border-left: 4px solid #0070c0;
+}
+
+.modo-examen {
+  background-color: #fff3cd;
+  border-left-color: #ffc107;
+}
+
+.modo-simulacion {
+  background-color: #d1ecf1;
+  border-left-color: #17a2b8;
+}
+
+.temporizador {
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  color: #c00000;
+  margin: 15px 0;
+  padding: 10px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.tiempo-agotado {
+  color: #dc3545;
+  animation: parpadeo 1s infinite;
+}
+
+@keyframes parpadeo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+    padding: 10px;
+  }
+  
+  button {
+    font-size: 18px;
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Test Bomberos - Consorcio Provincial de Málaga</h1>
+
+<div id="inicio">
+  <h2>Selecciona el modo de estudio</h2>
+  <button onclick="modoEstudio()">📘 Modo Estudio (Todas las 200 preguntas)</button>
+  <button onclick="modoExamen()">📝 Modo Examen (40 preguntas aleatorias)</button>
+  <button onclick="modoSimulacion()">⏱️ Simulación de Examen (40 preguntas, 40 minutos)</button>
+  
+  <div class="instrucciones">
+    <p><strong>Información del test:</strong></p>
+    <p>• <strong>Total de preguntas:</strong> 200 preguntas oficiales</p>
+    <p>• <strong>Temáticas:</strong> Geografía, Legislación, Equipos, Teoría del Fuego, Incendios, Rescates</p>
+    <p>• <strong>Para aprobar:</strong> 32/40 (80%) en modo examen</p>
+  </div>
+</div>
+
+<div id="test"></div>
+
+<script>
+/* ===============================
+   PREGUNTAS - AQUÍ COPIARÁS LAS 200 PREGUNTAS
+================================ */
+// COPIA AQUÍ LAS 200 PREGUNTAS QUE TE VOY A DAR A CONTINUACIÓN
+// REEMPLAZA TODO ESTE BLOQUE DE "const preguntas = [...]" CON LAS 200 PREGUNTAS
+
+const preguntas = [
+  // 1-10
+  {p:"¿Cuál es el pico más alto de Andalucía?",o:{a:"Mulhacén",b:"Veleta",c:"Alcazaba"},c:"a",t:"Geografía"},
+  {p:"¿Qué río atraviesa Sevilla?",o:{a:"Genil",b:"Guadalquivir",c:"Guadiana"},c:"b",t:"Geografía"},
+  {p:"¿Cuántas provincias tiene Andalucía?",o:{a:"7",b:"9",c:"8"},c:"c",t:"Geografía"},
+  {p:"¿En qué cordillera se encuentra Sierra Nevada?",o:{a:"Sistema Bético",b:"Sierra Morena",c:"Sistema Central"},c:"a",t:"Geografía"},
+  {p:"¿Cuál es el clima predominante en el litoral andaluz?",o:{a:"Continental",b:"Mediterráneo",c:"Oceánico"},c:"b",t:"Geografía"},
+  {p:"El Guadalquivir desemboca en:",o:{a:"El Mar Mediterráneo",b:"Portugal",c:"El Océano Atlántico"},c:"c",t:"Geografía"},
+  {p:"Los Servicios de Prevención y Extinción de Incendios en Andalucía se organizan mediante:",o:{a:"Consorcios provinciales",b:"Solo Ayuntamientos",c:"El Estado central"},c:"a",t:"Organización"},
+  {p:"La zonificación de los servicios de bomberos garantiza:",o:{a:"Reducir costes",b:"Tiempos de respuesta adecuados",c:"Aumentar plantilla"},c:"b",t:"Organización"},
+  {p:"Un Parque de Bomberos es:",o:{a:"Una zona verde",b:"Un centro recreativo",c:"La instalación base de recursos"},c:"c",t:"Organización"},
+  {p:"La organización del SPEIS incluye:",o:{a:"Personal, vehículos y equipamiento",b:"Solo vehículos",c:"Solo personal"},c:"a",t:"Organización"},
+
+  // 11-20
+  {p:"Los parques se distribuyen según:",o:{a:"Habitantes únicamente",b:"Criterios de riesgo y cobertura",c:"Decisiones políticas"},c:"b",t:"Organización"},
+  {p:"La Ley 2/2002 de Gestión de Emergencias en Andalucía se aprobó el:",o:{a:"11 de enero",b:"11 de mayo",c:"11 de noviembre"},c:"c",t:"Legislación"},
+  {p:"El Título III de la Ley 2/2002 trata sobre:",o:{a:"Prevención y Extinción de Incendios y Salvamento",b:"Protección Civil",c:"Emergencias sanitarias"},c:"a",t:"Legislación"},
+  {p:"La Ley 2/2002 establece el marco normativo para:",o:{a:"Solo bomberos forestales",b:"La gestión de emergencias en Andalucía",c:"Solo bomberos urbanos"},c:"b",t:"Legislación"},
+  {p:"Según la Ley 2/2002, los servicios de bomberos tienen funciones de:",o:{a:"Solo extinción",b:"Solo prevención",c:"Prevención, extinción y salvamento"},c:"c",t:"Legislación"},
+  {p:"La coordinación de emergencias en Andalucía corresponde a:",o:{a:"La Junta de Andalucía",b:"Los Ayuntamientos",c:"El Estado"},c:"a",t:"Legislación"},
+  {p:"El ámbito de aplicación de la Ley 2/2002 es:",o:{a:"Nacional",b:"La Comunidad Autónoma de Andalucía",c:"Municipal"},c:"b",t:"Legislación"},
+  {p:"Las curvas de nivel unen puntos de:",o:{a:"Igual temperatura",b:"Igual presión",c:"Igual altitud"},c:"c",t:"Cartografía"},
+  {p:"El sistema GPS significa:",o:{a:"Sistema de Posicionamiento Global",b:"Guía de Posición Satelital",c:"Sistema de Protección General"},c:"a",t:"Cartografía"},
+  {p:"Las coordenadas UTM se expresan en:",o:{a:"Grados, minutos y segundos",b:"Metros",c:"Kilómetros"},c:"b",t:"Cartografía"},
+
+  // 21-30
+  {p:"Curvas de nivel muy juntas indican:",o:{a:"Terreno llano",b:"Depresión",c:"Pendiente pronunciada"},c:"c",t:"Cartografía"},
+  {p:"Un mapa topográfico representa:",o:{a:"El relieve y elementos del terreno",b:"Solo carreteras",c:"Solo edificios"},c:"a",t:"Cartografía"},
+  {p:"La orientación en un mapa se indica con:",o:{a:"Un círculo",b:"Una flecha hacia el Norte",c:"Una flecha hacia el Sur"},c:"b",t:"Cartografía"},
+  {p:"En escala 1:50.000, 1 cm en el mapa equivale a:",o:{a:"50 metros",b:"5.000 metros",c:"500 metros"},c:"c",t:"Cartografía"},
+  {p:"La unidad de presión en el SI es:",o:{a:"Pascal",b:"Bar",c:"Atmósfera"},c:"a",t:"Física"},
+  {p:"La unidad de fuerza en el SI es:",o:{a:"Julio",b:"Newton",c:"Vatio"},c:"b",t:"Física"},
+  {p:"El calor se mide en:",o:{a:"Grados Celsius",b:"Vatios",c:"Julios"},c:"c",t:"Física"},
+  {p:"La potencia se mide en:",o:{a:"Vatios",b:"Julios",c:"Newtons"},c:"a",t:"Física"},
+  {p:"1 bar equivale aproximadamente a:",o:{a:"10 atmósferas",b:"1 atmósfera",c:"0,1 atmósferas"},c:"b",t:"Física"},
+  {p:"La presión hidrostática depende de:",o:{a:"La forma del recipiente",b:"El color del líquido",c:"La altura del líquido"},c:"c",t:"Física"},
+
+  // 31-40
+  {p:"La cavitación se produce cuando:",o:{a:"Se forman burbujas de vapor por baja presión",b:"Hay exceso de presión",c:"El motor se sobrecalienta"},c:"a",t:"Hidráulica"},
+  {p:"Las pérdidas de carga se deben a:",o:{a:"La temperatura ambiente",b:"El rozamiento y accesorios",c:"El color de tuberías"},c:"b",t:"Hidráulica"},
+  {p:"Una bomba contraincendios aspira agua mediante:",o:{a:"Gravedad",b:"Compresión de aire",c:"Vacío creado en el cuerpo de bomba"},c:"c",t:"Hidráulica"},
+  {p:"El cebado de una bomba consiste en:",o:{a:"Llenar de agua el cuerpo de bomba",b:"Lubricar rodamientos",c:"Aumentar revoluciones"},c:"a",t:"Hidráulica"},
+  {p:"Una motobomba usa como energía:",o:{a:"Electricidad",b:"Motor de combustión",c:"Energía solar"},c:"b",t:"Equipos"},
+  {p:"El caudal de agua se mide en:",o:{a:"Metros",b:"Pascales",c:"Litros por minuto"},c:"c",t:"Hidráulica"},
+  {p:"La presión en punta de lanza afecta a:",o:{a:"El alcance del chorro",b:"El color del agua",c:"La temperatura del agua"},c:"a",t:"Hidráulica"},
+  {p:"El término 'recibido' se usa para:",o:{a:"Iniciar comunicación",b:"Confirmar que se ha entendido el mensaje",c:"Finalizar comunicación"},c:"b",t:"Comunicaciones"},
+  {p:"Una emisora portátil es aquella que:",o:{a:"Va en el vehículo",b:"Está fija en el parque",c:"Se puede llevar encima"},c:"c",t:"Comunicaciones"},
+  {p:"El Centro de Comunicaciones coordina:",o:{a:"La movilización de recursos",b:"Solo comunicaciones internas",c:"Solo emergencias sanitarias"},c:"a",t:"Comunicaciones"},
+
+  // 41-50
+  {p:"Las frecuencias de radio se miden en:",o:{a:"Metros",b:"Hercios",c:"Litros"},c:"b",t:"Comunicaciones"},
+  {p:"El protocolo de comunicaciones establece:",o:{a:"Solo horarios de trabajo",b:"Tipo de vehículos",c:"Normas y procedimientos de comunicación"},c:"c",t:"Comunicaciones"},
+  {p:"Una BUP es:",o:{a:"Bomba Urbana Pesada",b:"Base Urbana Principal",c:"Brigada de Urgencias Provincial"},c:"a",t:"Vehículos"},
+  {p:"Una autoescala se utiliza para:",o:{a:"Transporte de agua",b:"Rescates en altura y acceso a edificios",c:"Extinción forestal"},c:"b",t:"Vehículos"},
+  {p:"Los vehículos de emergencia deben respetar:",o:{a:"Ninguna norma",b:"Todas las normas sin excepción",c:"Las normas de seguridad aunque tengan prioridad"},c:"c",t:"Vehículos"},
+  {p:"Una FSV es:",o:{a:"Furgón de Salvamento y Varios",b:"Furgoneta de Servicio Veterinario",c:"Furgón de Seguridad Vial"},c:"a",t:"Vehículos"},
+  {p:"La nomenclatura de vehículos identifica:",o:{a:"Solo el color",b:"El tipo y características del vehículo",c:"Solo la matrícula"},c:"b",t:"Vehículos"},
+  {p:"Un BRL es:",o:{a:"Brigada de Rescate Local",b:"Base de Recursos Logísticos",c:"Bomba Rural Ligera"},c:"c",t:"Vehículos"},
+  {p:"Los cojines neumáticos se utilizan para:",o:{a:"Levantar grandes pesos",b:"Transportar heridos",c:"Inflar neumáticos"},c:"a",t:"Herramientas"},
+  {p:"Un grupo electrógeno produce:",o:{a:"Agua a presión",b:"Energía eléctrica",c:"Aire comprimido"},c:"b",t:"Equipos"},
+
+  // 51-60
+  {p:"El tráctel es una herramienta de:",o:{a:"Corte",b:"Iluminación",c:"Tracción"},c:"c",t:"Herramientas"},
+  {p:"La motosierra requiere:",o:{a:"Mezcla de gasolina y aceite",b:"Solo gasolina",c:"Gasóleo"},c:"a",t:"Herramientas"},
+  {p:"Las cizallas hidráulicas se utilizan para:",o:{a:"Iluminar zonas",b:"Cortar materiales metálicos",c:"Bombear agua"},c:"b",t:"Herramientas"},
+  {p:"El separador hidráulico sirve para:",o:{a:"Cortar",b:"Iluminar",c:"Abrir y separar elementos"},c:"c",t:"Herramientas"},
+  {p:"El ERA significa:",o:{a:"Equipo de Respiración Autónoma",b:"Equipo de Rescate Avanzado",c:"Estación de Radio Auxiliar"},c:"a",t:"EPI"},
+  {p:"El marcado CE indica:",o:{a:"Fabricación en China",b:"Conformidad Europea",c:"Categoría Especial"},c:"b",t:"EPI"},
+  {p:"El equipo de intervención debe incluir:",o:{a:"Solo casco",b:"Solo guantes y casco",c:"Casco, chaquetón, pantalón, guantes y botas"},c:"c",t:"EPI"},
+  {p:"La autonomía del ERA depende de:",o:{a:"El consumo de aire y capacidad de botella",b:"La temperatura ambiente",c:"El color de la botella"},c:"a",t:"EPI"},
+  {p:"Los trajes de protección química se clasifican por:",o:{a:"Colores",b:"Niveles de protección",c:"Fabricantes"},c:"b",t:"EPI"},
+  {p:"El EPI forestal difiere del urbano en:",o:{a:"El color únicamente",b:"El precio",c:"La protección contra calor radiante"},c:"c",t:"EPI"},
+
+  // 61-70
+  {p:"El RD 773/1997 regula:",o:{a:"El uso de equipos de protección individual",b:"La jornada laboral",c:"Los salarios"},c:"a",t:"Legislación"},
+  {p:"La señalización de prohibición es de color:",o:{a:"Verde",b:"Rojo",c:"Azul"},c:"b",t:"Señalización"},
+  {p:"Las señales de obligación son de color:",o:{a:"Rojo",b:"Verde",c:"Azul"},c:"c",t:"Señalización"},
+  {p:"El RD 1215/1997 trata sobre:",o:{a:"EPIs",b:"Utilización de equipos de trabajo",c:"Señalización"},c:"b",t:"Legislación"},
+  {p:"Las señales de salvamento son de color:",o:{a:"Verde",b:"Rojo",c:"Amarillo"},c:"a",t:"Señalización"},
+  {p:"El triángulo del fuego está compuesto por:",o:{a:"Agua, fuego y aire",b:"Combustible, comburente y energía de activación",c:"Calor, humo y llamas"},c:"b",t:"Teoría del Fuego"},
+  {p:"El comburente más común es:",o:{a:"Hidrógeno",b:"Nitrógeno",c:"Oxígeno"},c:"c",t:"Teoría del Fuego"},
+  {p:"Un fuego de clase A corresponde a:",o:{a:"Sólidos con formación de brasas",b:"Líquidos inflamables",c:"Gases"},c:"a",t:"Teoría del Fuego"},
+  {p:"Un fuego de clase B corresponde a:",o:{a:"Sólidos",b:"Líquidos inflamables",c:"Metales"},c:"b",t:"Teoría del Fuego"},
+  {p:"La conducción transmite calor:",o:{a:"A través de fluidos",b:"Por ondas electromagnéticas",c:"Por contacto directo entre materiales"},c:"c",t:"Teoría del Fuego"},
+
+  // 71-80
+  {p:"La convección transmite calor mediante:",o:{a:"Movimiento de fluidos",b:"Contacto directo",c:"Radiación"},c:"a",t:"Teoría del Fuego"},
+  {p:"El punto de inflamación es:",o:{a:"La temperatura de autoignición",b:"La temperatura mínima a la que emite vapores inflamables",c:"Cuando arde sin llama"},c:"b",t:"Teoría del Fuego"},
+  {p:"Los productos de la combustión incluyen:",o:{a:"Solo calor",b:"Solo humo",c:"Humo, gases, calor y llamas"},c:"c",t:"Teoría del Fuego"},
+  {p:"El agua extingue principalmente por:",o:{a:"Enfriamiento",b:"Sofocación",c:"Inhibición química"},c:"a",t:"Agentes Extintores"},
+  {p:"La espuma extingue principalmente por:",o:{a:"Enfriamiento",b:"Sofocación",c:"Dilución"},c:"b",t:"Agentes Extintores"},
+  {p:"Una BIE es:",o:{a:"Base de Intervención",b:"Brigada de Intervención Especial",c:"Boca de Incendio Equipada"},c:"c",t:"Instalaciones"},
+  {p:"Un hidrante es:",o:{a:"Un punto de toma de agua en la red pública",b:"Una bomba de agua",c:"Un extintor grande"},c:"a",t:"Instalaciones"},
+  {p:"La columna seca es una instalación que:",o:{a:"Contiene agua permanentemente",b:"Está vacía y se alimenta desde el exterior",c:"Funciona automáticamente"},c:"b",t:"Instalaciones"},
+  {p:"Los rociadores automáticos se activan por:",o:{a:"Detección de humo",b:"Presión",c:"Temperatura"},c:"c",t:"Instalaciones"},
+  {p:"El extintor de CO2 es adecuado para fuegos:",o:{a:"Eléctricos y de clase B",b:"De clase A únicamente",c:"De metales"},c:"a",t:"Agentes Extintores"},
+
+  // 81-90
+  {p:"El flashover es:",o:{a:"Una explosión de gases",b:"La ignición generalizada súbita del recinto",c:"Un retroceso de llamas"},c:"b",t:"Incendios"},
+  {p:"El backdraft se produce cuando:",o:{a:"Hay exceso de oxígeno",b:"El fuego se extingue solo",c:"Entra aire en un recinto con combustión incompleta"},c:"c",t:"Incendios"},
+  {p:"Antes de abrir una puerta se debe:",o:{a:"Tocar la puerta para comprobar temperatura",b:"Abrirla rápidamente",c:"Romperla siempre"},c:"a",t:"Técnicas"},
+  {p:"La ventilación táctica busca:",o:{a:"Enfriar a los bomberos",b:"Controlar el movimiento de humo y gases calientes",c:"Aumentar el oxígeno para el fuego"},c:"b",t:"Técnicas"},
+  {p:"El humo caliente se acumula:",o:{a:"En el suelo",b:"Uniformemente",c:"En la parte superior"},c:"c",t:"Teoría del Fuego"},
+  {p:"El ataque ofensivo implica:",o:{a:"Entrar al recinto para extinguir",b:"Esperar fuera",c:"Solo ventilar"},c:"a",t:"Tácticas"},
+  {p:"El buceo en humo requiere:",o:{a:"Equipo de buceo acuático",b:"ERA y técnicas de progresión segura",c:"Solo mascarilla"},c:"b",t:"Técnicas"},
+  {p:"En búsqueda con humo se debe:",o:{a:"Correr para salir rápido",b:"Quitarse el ERA",c:"Mantener contacto con paredes y compañero"},c:"c",t:"Técnicas"},
+  {p:"La sistemática de actuación incluye:",o:{a:"Reconocimiento, salvamento, extinción y ventilación",b:"Solo extinción",c:"Solo salvamento"},c:"a",t:"Procedimientos"},
+  {p:"El binomio de seguridad significa:",o:{a:"Usar dos extintores",b:"Trabajar en parejas",c:"Tener dos vehículos"},c:"b",t:"Seguridad"},
+
+  // 91-100
+  {p:"La orientación en interiores con humo se mantiene mediante:",o:{a:"GPS",b:"El olfato",c:"Contacto con referencias físicas"},c:"c",t:"Técnicas"},
+  {p:"Los incendios industriales se caracterizan por:",o:{a:"Mayor carga de fuego y riesgos específicos",b:"Ser siempre pequeños",c:"No necesitar espuma"},c:"a",t:"Incendios Industriales"},
+  {p:"La espuma se usa especialmente en incendios de:",o:{a:"Sólidos",b:"Hidrocarburos líquidos",c:"Metales"},c:"b",t:"Incendios Industriales"},
+  {p:"El nivel de protección industrial depende de:",o:{a:"Solo su tamaño",b:"El número de empleados",c:"El riesgo intrínseco y configuración"},c:"c",t:"Incendios Industriales"},
+  {p:"En depósitos de líquidos inflamables es prioritario:",o:{a:"Refrigerar depósitos cercanos",b:"Entrar al depósito",c:"Usar solo agua"},c:"a",t:"Incendios Industriales"},
+  {p:"Las espumas físicas actúan por:",o:{a:"Enfriamiento",b:"Separación combustible-comburente",c:"Reacción química"},c:"b",t:"Agentes Extintores"},
+  {p:"Los incendios en túneles se caracterizan por:",o:{a:"Fácil evacuación",b:"Baja producción de humo",c:"Alta temperatura y dificultad de acceso"},c:"c",t:"Túneles"},
+  {p:"El efecto chimenea en túneles provoca:",o:{a:"Que el humo y calor asciendan rápidamente",b:"Que el fuego se apague",c:"Enfriamiento del túnel"},c:"a",t:"Túneles"},
+  {p:"La ventilación en túneles puede ser:",o:{a:"Solo natural",b:"Natural, longitudinal o transversal",c:"Solo transversal"},c:"b",t:"Túneles"},
+  {p:"El ataque en túnel se realiza preferentemente:",o:{a:"Solo desde un extremo",b:"Desde arriba",c:"A favor del viento o ventilación"},c:"c",t:"Túneles"},
+
+  // 101-110
+  {p:"Las galerías de evacuación sirven para:",o:{a:"Escape seguro de usuarios",b:"Almacenar material",c:"Ventilación exclusivamente"},c:"a",t:"Túneles"},
+  {p:"La VPP consiste en:",o:{a:"Extraer aire del interior",b:"Introducir aire fresco forzado al interior",c:"Cerrar todas las aberturas"},c:"b",t:"Técnicas"},
+  {p:"La ventilación natural aprovecha:",o:{a:"Ventiladores eléctricos",b:"Motores de combustión",c:"Las diferencias de temperatura y presión"},c:"c",t:"Técnicas"},
+  {p:"Antes de ventilar es necesario:",o:{a:"Localizar el foco y crear salida de humos",b:"Abrir todas las ventanas",c:"Apagar los ventiladores"},c:"a",t:"Técnicas"},
+  {p:"La ventilación horizontal se realiza mediante:",o:{a:"Aberturas en el techo",b:"Aberturas en paredes opuestas",c:"Conductos verticales"},c:"b",t:"Técnicas"},
+  {p:"El ventilador VPP debe colocarse:",o:{a:"Dentro del edificio",b:"En el tejado",c:"En el exterior, frente a la entrada"},c:"c",t:"Técnicas"},
+  {p:"El Plan INFOCA es el plan de:",o:{a:"Prevención y extinción de incendios forestales de Andalucía",b:"Prevención de inundaciones",c:"Coordinación sanitaria"},c:"a",t:"Forestales"},
+  {p:"El comportamiento del fuego forestal depende de:",o:{a:"Solo el viento",b:"Combustible, topografía y meteorología",c:"Solo la vegetación"},c:"b",t:"Forestales"},
+  {p:"El ataque directo consiste en:",o:{a:"Actuar desde lejos",b:"Esperar a medios aéreos",c:"Aplicar agua o tierra directamente sobre las llamas"},c:"c",t:"Forestales"},
+  {p:"Un cortafuegos es:",o:{a:"Una franja sin vegetación que dificulta el avance del fuego",b:"Un extintor grande",c:"Un vehículo especial"},c:"a",t:"Forestales"},
+
+  // 111-120
+  {p:"Las situaciones de atrapamiento se deben a:",o:{a:"Falta de agua",b:"Cambios bruscos en el comportamiento del fuego",c:"Exceso de personal"},c:"b",t:"Forestales"},
+  {p:"El pulaski es:",o:{a:"Un vehículo forestal",b:"Un tipo de avión",c:"Una herramienta con hacha y azada"},c:"c",t:"Herramientas"},
+  {p:"El trauma de suspensión se produce por:",o:{a:"Permanecer suspendido inmóvil en arnés",b:"Caída libre",c:"Exceso de peso"},c:"a",t:"Rescates"},
+  {p:"El sistema de doble cuerda proporciona:",o:{a:"Mayor velocidad",b:"Redundancia y seguridad",c:"Menor peso"},c:"b",t:"Rescates"},
+  {p:"Un nudo de ocho se usa para:",o:{a:"Unir cuerdas",b:"Acortar cuerdas",c:"Encordamiento y anclajes"},c:"c",t:"Rescates"},
+  {p:"Los EPI anticaídas incluyen:",o:{a:"Arnés, cabos de anclaje, conectores y casco",b:"Solo casco",c:"Solo arnés"},c:"a",t:"Rescates"},
+  {p:"Un anclaje debe ser:",o:{a:"Solo cómodo",b:"Resistente, fiable y accesible",c:"Solo visible"},c:"b",t:"Rescates"},
+  {p:"La cuerda semiestática se usa porque:",o:{a:"Es más barata",b:"Es más colorida",c:"Tiene menor elongación bajo carga"},c:"c",t:"Rescates"},
+  {p:"La estabilización del vehículo es para:",o:{a:"Evitar movimientos que agraven lesiones",b:"Acelerar el rescate",c:"Fotografiar el accidente"},c:"a",t:"Rescates"},
+  {p:"Los airbags no desplegados suponen:",o:{a:"Ningún riesgo",b:"Riesgo de activación accidental",c:"Solo riesgo estético"},c:"b",t:"Rescates"},
+
+  // 121-130
+  {p:"El sistema SRS incluye:",o:{a:"Solo cinturones",b:"Solo ABS",c:"Airbags y pretensores de cinturón"},c:"c",t:"Rescates"},
+  {p:"En vehículos híbridos hay que tener precaución con:",o:{a:"Los sistemas de alta tensión",b:"El color del vehículo",c:"Solo el combustible"},c:"a",t:"Rescates"},
+  {p:"La técnica de tercera puerta consiste en:",o:{a:"Abrir la puerta con llave",b:"Crear un acceso cortando el pilar B",c:"Romper el parabrisas"},c:"b",t:"Rescates"},
+  {p:"Las maniobras de excarcelación deben ser:",o:{a:"Rápidas aunque sean bruscas",b:"Realizadas sin comunicación",c:"Coordinadas con el personal sanitario"},c:"c",t:"Rescates"},
+  {p:"En rescates en riadas es fundamental:",o:{a:"Evaluar la corriente y no arriesgar innecesariamente",b:"Entrar siempre al agua",c:"Usar solo cuerdas"},c:"a",t:"Rescates"},
+  {p:"Los himenópteros son:",o:{a:"Serpientes venenosas",b:"Insectos como abejas, avispas y avispones",c:"Arácnidos"},c:"b",t:"Rescates"},
+  {p:"Ante un enjambre de abejas, la actuación incluye:",o:{a:"Atacar directamente",b:"Solo huir",c:"Protección adecuada y técnicas específicas"},c:"c",t:"Rescates"},
+  {p:"En rescates con animales salvajes se debe:",o:{a:"Contactar con especialistas cuando sea necesario",b:"Tocarlos siempre",c:"Ignorar el riesgo"},c:"a",t:"Rescates"},
+  {p:"El rescate en aguas rápidas requiere:",o:{a:"Solo saber nadar",b:"Formación específica y equipamiento adecuado",c:"Entrar siempre solo"},c:"b",t:"Rescates"},
+  {p:"Ante de rescatar personas de un ascensor hay que:",o:{a:"Cortar la luz inmediatamente",b:"Forzar las puertas sin más",c:"Comunicarse con los atrapados y conocer la situación"},c:"c",t:"Rescates"},
+
+  // 131-140
+  {p:"El cuarto de máquinas de un ascensor contiene:",o:{a:"Motor, maquinaria y sistemas de control",b:"Solo cables",c:"Solo botones"},c:"a",t:"Rescates"},
+  {p:"El desenclavamiento manual requiere:",o:{a:"Fuerza bruta",b:"Llave de desenclavamiento",c:"Solo gritos"},c:"b",t:"Rescates"},
+  {p:"Antes de abrir puertas de ascensor hay que comprobar:",o:{a:"El color de las puertas",b:"Solo la hora",c:"La posición de la cabina"},c:"c",t:"Rescates"},
+  {p:"Los ascensores modernos disponen de:",o:{a:"Sistemas de comunicación de emergencia",b:"Solo escaleras",c:"Solo espejos"},c:"a",t:"Rescates"},
+  {p:"La valoración primaria incluye:",o:{a:"Solo nombre y edad",b:"ABCDE: vía aérea, respiración, circulación, neurológico, exposición",c:"Solo temperatura"},c:"b",t:"Primeros Auxilios"},
+  {p:"En SVB adulto, la relación compresiones-ventilaciones es:",o:{a:"15:1",b:"20:2",c:"30:2"},c:"c",t:"Primeros Auxilios"},
+  {p:"El DEA se utiliza para:",o:{a:"Tratar arritmias cardíacas graves",b:"Medir la tensión",c:"Dar oxígeno"},c:"a",t:"Primeros Auxilios"},
+  {p:"El triaje sirve para:",o:{a:"Contar víctimas",b:"Clasificar y priorizar la atención",c:"Solo identificar fallecidos"},c:"b",t:"Primeros Auxilios"},
+  {p:"La inmovilización cervical se realiza ante sospecha de:",o:{a:"Fractura de brazo",b:"Dolor de cabeza",c:"Lesión en columna cervical"},c:"c",t:"Primeros Auxilios"},
+  {p:"El collarín cervical debe colocarse:",o:{a:"Manteniendo la cabeza en posición neutra",b:"Solo si hay sangre",c:"Girando el cuello"},c:"a",t:"Primeros Auxilios"},
+
+  // 141-150
+  {p:"Las compresiones torácicas en RCP deben ser:",o:{a:"Suaves y lentas",b:"Profundas (5-6 cm) y rápidas (100-120/min)",c:"Solo en el estómago"},c:"b",t:"Primeros Auxilios"},
+  {p:"Los primeros auxilios psicológicos buscan:",o:{a:"Diagnosticar trastornos",b:"Medicar a las víctimas",c:"Proporcionar apoyo emocional inmediato"},c:"c",t:"Primeros Auxilios"},
+  {p:"En comunicación con víctimas es importante:",o:{a:"Ser honesto y transmitir calma",b:"Mentir para tranquilizar",c:"No hablar con ellas"},c:"a",t:"Primeros Auxilios"},
+  {p:"Ante una persona en crisis suicida se debe:",o:{a:"Dejarla sola",b:"Mantener contacto y comunicación empática",c:"Retarla para que reaccione"},c:"b",t:"Primeros Auxilios"},
+  {p:"La escucha activa implica:",o:{a:"Solo oír",b:"Interrumpir constantemente",c:"Prestar atención plena al mensaje verbal y no verbal"},c:"c",t:"Primeros Auxilios"},
+  {p:"El estrés postraumático puede aparecer:",o:{a:"Días, semanas o meses después del evento",b:"Solo inmediatamente",c:"Nunca en profesionales"},c:"a",t:"Primeros Auxilios"},
+  {p:"Los esfuerzos de tracción tienden a:",o:{a:"Comprimir el material",b:"Estirar o alargar el material",c:"Doblar el material"},c:"b",t:"Estructuras"},
+  {p:"Un pilar trabaja principalmente a:",o:{a:"Tracción",b:"Torsión",c:"Compresión"},c:"c",t:"Estructuras"},
+  {p:"Las vigas trabajan principalmente a:",o:{a:"Flexión",b:"Compresión pura",c:"Solo tracción"},c:"a",t:"Estructuras"},
+  {p:"Las grietas en 45º suelen indicar:",o:{a:"Humedades",b:"Asientos diferenciales",c:"Buen estado"},c:"b",t:"Estructuras"},
+
+    // 151-160
+  {p:"La lectura de patologías permite:",o:{a:"Solo decorar",b:"Aumentar el valor",c:"Identificar daños y evaluar riesgos"},c:"c",t:"Estructuras"},
+  {p:"El DB-SI del CTE regula:",o:{a:"Seguridad en caso de incendio",b:"Instalaciones eléctricas",c:"Iluminación"},c:"a",t:"Normativa"},
+  {p:"La resistencia al fuego se expresa en:",o:{a:"Grados Celsius",b:"Minutos (R30, R60, R90...)",c:"Metros"},c:"b",t:"Estructuras"},
+  {p:"Los sectores de incendio limitan:",o:{a:"El número de plantas",b:"Solo el humo",c:"La propagación del fuego"},c:"c",t:"Estructuras"},
+  {p:"Las vías de evacuación deben estar:",o:{a:"Señalizadas y libres de obstáculos",b:"Cerradas con llave",c:"Solo en plantas bajas"},c:"a",t:"Estructuras"},
+  {p:"La intervención de bomberos según el CTE incluye:",o:{a:"Solo aparcamiento",b:"Accesibilidad, fachadas y espacios de maniobra",c:"Solo escaleras"},c:"b",t:"Normativa"},
+  {p:"El extintor de polvo ABC es eficaz contra fuegos de clase:",o:{a:"Solo A",b:"Solo eléctricos",c:"A, B y C"},c:"c",t:"Agentes Extintores"},
+  {p:"Los detectores de humo funcionan detectando:",o:{a:"Partículas en suspensión",b:"Calor únicamente",c:"Solo llamas"},c:"a",t:"Instalaciones"},
+  {p:"Los detectores termovelocimétricos detectan:",o:{a:"Solo humo",b:"Aumento rápido de temperatura",c:"Solo gases"},c:"b",t:"Instalaciones"},
+  {p:"La revisión de extintores debe realizarse:",o:{a:"Cada 10 años",b:"Nunca",c:"Trimestralmente (usuario) y anualmente (profesional)"},c:"c",t:"Instalaciones"},
+
+  // 161-170
+  {p:"Los rociadores se activan individualmente por:",o:{a:"Rotura del bulbo térmico",b:"Detección de humo",c:"Presión de agua"},c:"a",t:"Instalaciones"},
+  {p:"Un apeo o apuntalamiento sirve para:",o:{a:"Decorar edificios",b:"Soportar elementos en riesgo de colapso",c:"Solo derribar"},c:"b",t:"Estructuras"},
+  {p:"El saneamiento de fachadas consiste en:",o:{a:"Pintar la fachada",b:"Solo limpiar",c:"Eliminar elementos con riesgo de desprendimiento"},c:"c",t:"Estructuras"},
+  {p:"En rescates en estructuras colapsadas es prioritario:",o:{a:"Localizar víctimas y garantizar seguridad",b:"Mover escombros rápidamente",c:"Solo fotografiar"},c:"a",t:"Rescates"},
+  {p:"Los sopandas en un apuntalamiento son:",o:{a:"Los pies derechos verticales",b:"Las piezas horizontales que reparten la carga",c:"Las cuñas"},c:"b",t:"Estructuras"},
+  {p:"Antes de entrar en un edificio dañado hay que:",o:{a:"Entrar corriendo",b:"Solo avisar",c:"Evaluar su estabilidad"},c:"c",t:"Estructuras"},
+  {p:"La alta tensión en España se considera a partir de:",o:{a:"1.000 V",b:"220 V",c:"100 V"},c:"a",t:"Electricidad"},
+  {p:"El efecto más peligroso de la electricidad es:",o:{a:"Quemaduras",b:"Fibrilación ventricular",c:"Cosquilleo"},c:"b",t:"Electricidad"},
+  {p:"Las distancias de seguridad dependen de:",o:{a:"El color de los cables",b:"La hora del día",c:"La tensión de la línea"},c:"c",t:"Electricidad"},
+  {p:"Para trabajar con seguridad cerca de instalaciones eléctricas se debe:",o:{a:"Solicitar corte de suministro a la compañía",b:"Tocar los cables",c:"Ignorar el riesgo"},c:"a",t:"Electricidad"},
+
+  // 171-180
+  {p:"La pértiga aislante sirve para:",o:{a:"Transmitir electricidad",b:"Maniobrar elementos eléctricos a distancia",c:"Conectar cables"},c:"b",t:"Electricidad"},
+  {p:"El panel naranja en MMPP indica:",o:{a:"Vehículo averiado",b:"Solo el peso",c:"Número ONU y número de peligro"},c:"c",t:"MMPP"},
+  {p:"El rombo de peligro identifica:",o:{a:"La clase de peligro de la mercancía",b:"La empresa transportista",c:"Solo el destino"},c:"a",t:"MMPP"},
+  {p:"Las zonas de intervención en MMPP son:",o:{a:"Solo una zona",b:"Zona caliente, templada y fría",c:"Norte y Sur"},c:"b",t:"MMPP"},
+  {p:"La descontaminación del personal se realiza en:",o:{a:"Zona caliente",b:"Zona fría",c:"Zona templada"},c:"c",t:"MMPP"},
+  {p:"El nivel de protección I frente a MMPP requiere:",o:{a:"Traje hermético y ERA",b:"Solo guantes",c:"Ropa de calle"},c:"a",t:"MMPP"},
+  {p:"El aproximamiento a un accidente con MMPP debe ser:",o:{a:"A favor del viento",b:"En contra del viento y desde zona elevada",c:"Desde cualquier dirección"},c:"b",t:"MMPP"},
+  {p:"Los principios de protección radiológica son:",o:{a:"Solo distancia",b:"Solo tiempo",c:"Tiempo, distancia y blindaje"},c:"c",t:"Radiación"},
+  {p:"La unidad de dosis equivalente es:",o:{a:"El sievert",b:"El becquerelio",c:"El gray"},c:"a",t:"Radiación"},
+  {p:"Un dosímetro personal mide:",o:{a:"La temperatura",b:"La dosis de radiación recibida",c:"La presión"},c:"b",t:"Radiación"},
+
+  // 181-190
+  {p:"La señalización de riesgo radiológico usa el símbolo:",o:{a:"Calavera",b:"Llama",c:"Trébol (trifolio)"},c:"c",t:"Radiación"},
+  {p:"El GLP es:",o:{a:"Gas Licuado del Petróleo",b:"Gas Líquido Permanente",c:"Gas Local Provincial"},c:"a",t:"Gases"},
+  {p:"El gas natural es más ligero que el aire, por lo que tiende a:",o:{a:"Acumularse en zonas bajas",b:"Elevarse y dispersarse",c:"Quedarse estático"},c:"b",t:"Gases"},
+  {p:"El GLP es más pesado que el aire, por lo que se acumula en:",o:{a:"Techos",b:"En ningún sitio",c:"Zonas bajas y sótanos"},c:"c",t:"Gases"},
+  {p:"El olor característico del gas se debe a:",o:{a:"Un odorizante añadido (mercaptano)",b:"Su composición natural",c:"La combustión"},c:"a",t:"Gases"},
+  {p:"Ante una fuga de gas se debe:",o:{a:"Encender la luz",b:"Ventilar y cortar el suministro",c:"Buscar con cerillas"},c:"b",t:"Gases"},
+  {p:"El explosímetro mide:",o:{a:"La temperatura",b:"La presión",c:"La concentración de gases inflamables"},c:"c",t:"Gases"},
+  {p:"El Consorcio Provincial de Bomberos de Málaga da servicio a:",o:{a:"Los municipios de la provincia excepto Málaga capital",b:"Solo Málaga capital",c:"Toda Andalucía"},c:"a",t:"Consorcio"},
+  {p:"Un Consorcio es una entidad formada por:",o:{a:"Solo el Estado",b:"Varias administraciones públicas",c:"Empresas privadas"},c:"b",t:"Consorcio"},
+  {p:"Los Estatutos del Consorcio regulan:",o:{a:"Solo los salarios",b:"Solo los vehículos",c:"La organización y funcionamiento del Consorcio"},c:"c",t:"Consorcio"},
+
+  // 191-200
+  {p:"El Acuerdo Marco establece:",o:{a:"Las condiciones laborales del personal",b:"Solo los horarios",c:"Solo las vacaciones"},c:"a",t:"Consorcio"},
+  {p:"El Reglamento del Consorcio desarrolla:",o:{a:"Solo la uniformidad",b:"Aspectos operativos y de funcionamiento interno",c:"Solo las compras"},c:"b",t:"Consorcio"},
+  {p:"El órgano de gobierno del Consorcio es:",o:{a:"El Alcalde de Málaga",b:"El Gobierno de España",c:"La Junta de Gobierno"},c:"c",t:"Consorcio"},
+  {p:"La presidencia del Consorcio corresponde habitualmente a:",o:{a:"El/la Presidente/a de la Diputación Provincial",b:"Un bombero",c:"Un técnico"},c:"a",t:"Consorcio"},
+  {p:"Los parques del Consorcio se distribuyen para:",o:{a:"Reducir personal",b:"Garantizar cobertura territorial eficaz",c:"Ahorrar combustible"},c:"b",t:"Consorcio"},
+  {p:"El personal del Consorcio incluye:",o:{a:"Solo bomberos",b:"Solo administrativos",c:"Personal operativo, técnico y administrativo"},c:"c",t:"Consorcio"},
+  {p:"La financiación del Consorcio proviene de:",o:{a:"Aportaciones de las entidades consorciadas",b:"Solo el Estado",c:"Solo multas"},c:"a",t:"Consorcio"},
+  {p:"El ámbito territorial del Consorcio de Málaga es:",o:{a:"Nacional",b:"Provincial",c:"Municipal"},c:"b",t:"Consorcio"},
+  {p:"Las categorías profesionales de bomberos incluyen:",o:{a:"Solo una categoría",b:"Bombero, cabo, sargento, suboficial, oficial...",c:"Solo jefes"},c:"b",t:"Consorcio"},
+  {p:"La jornada laboral del personal del Consorcio se regula en:",o:{a:"El BOE",b:"Cada bombero decide",c:"El Acuerdo Marco y legislación aplicable"},c:"c",t:"Consorcio"}
+];
+
+/* ===============================
+   UTILIDADES
+================================ */
+function limpiarVista() {
+  document.getElementById("test").innerHTML = "";
+}
+
+function volverInicio() {
+  limpiarVista();
+  document.getElementById("inicio").style.display = "block";
+}
+
+/* ===============================
+   MODO ESTUDIO
+================================ */
+function modoEstudio() {
+  document.getElementById("inicio").style.display = "none";
+  limpiarVista();
+
+  const cont = document.getElementById("test");
+  cont.insertAdjacentHTML(
+    "beforeend",
+    `<button class="volver" onclick="volverInicio()">⬅ Volver al inicio</button>
+     <div class="progreso">Modo Estudio: ${preguntas.length} preguntas <span class="contador">0/${preguntas.length}</span></div>`
+  );
+
+  preguntas.forEach((q, i) => {
+    let bloque = `
+      <div class="pregunta">
+        <span class="numero-pregunta">${i + 1}</span>
+        <b>${q.p}</b>
+    `;
+    for (let k in q.o) {
+      bloque += `
+        <label class="respuesta">
+          <input type="radio" name="p${i}" onclick="corregirInstantaneo(${i},'${k}')">
+          ${q.o[k]}
+        </label>
+      `;
+    }
+    bloque += `<div id="r${i}"></div></div>`;
+    cont.insertAdjacentHTML("beforeend", bloque);
+  });
+}
+
+function corregirInstantaneo(i, letra) {
+  const q = preguntas[i];
+  const r = document.getElementById("r" + i);
+  if (letra === q.c) {
+    r.textContent = "✔️ Respuesta correcta";
+    r.className = "correcta";
+  } else {
+    r.textContent = `❌ Respuesta incorrecta. La correcta es: ${q.o[q.c]}`;
+    r.className = "incorrecta";
+  }
+  
+  actualizarContadorEstudio();
+}
+
+function actualizarContadorEstudio() {
+  let respondidas = 0;
+  
+  preguntas.forEach((q, i) => {
+    const radios = document.querySelectorAll(`input[name="p${i}"]`);
+    let preguntaRespondida = false;
+    
+    radios.forEach(radio => {
+      if (radio.checked) {
+        preguntaRespondida = true;
+      }
+    });
+    
+    if (preguntaRespondida) respondidas++;
+  });
+  
+  const contador = document.querySelector('.contador');
+  if (contador) {
+    contador.textContent = `${respondidas}/${preguntas.length}`;
+  }
+}
+
+/* ===============================
+   MODO EXAMEN
+================================ */
+let examen = [];
+
+function modoExamen() {
+  document.getElementById("inicio").style.display = "none";
+  limpiarVista();
+
+  const cont = document.getElementById("test");
+  cont.insertAdjacentHTML(
+    "beforeend",
+    `<button class="volver" onclick="volverInicio()">⬅ Volver al inicio</button>
+     <div class="progreso modo-examen">Modo Examen: 40 preguntas <span class="contador">0/40</span></div>
+     <div class="instrucciones modo-examen">
+       <p><strong>Instrucciones para el examen:</strong></p>
+       <p>• Responde a las 40 preguntas seleccionando una opción en cada una.</p>
+       <p>• Al finalizar, haz clic en "Finalizar examen" para ver tus resultados.</p>
+       <p>• Necesitas al menos 32 respuestas correctas (80%) para aprobar.</p>
+     </div>`
+  );
+
+  // Seleccionar 40 preguntas aleatorias sin repetir
+  const indicesAleatorios = [];
+  while (indicesAleatorios.length < 40 && indicesAleatorios.length < preguntas.length) {
+    const randomIndex = Math.floor(Math.random() * preguntas.length);
+    if (!indicesAleatorios.includes(randomIndex)) {
+      indicesAleatorios.push(randomIndex);
+    }
+  }
+  
+  examen = indicesAleatorios.map(index => ({...preguntas[index], indexOriginal: index}));
+
+  examen.forEach((q, i) => {
+    let bloque = `
+      <div class="pregunta">
+        <span class="numero-pregunta">${i + 1}</span>
+        <b>${q.p}</b>
+    `;
+    for (let k in q.o) {
+      bloque += `
+        <label class="respuesta">
+          <input type="radio" name="e${i}" value="${k}" onchange="actualizarContadorExamen()">
+          ${q.o[k]}
+        </label>
+      `;
+    }
+    bloque += `<div id="re${i}"></div></div>`;
+    cont.insertAdjacentHTML("beforeend", bloque);
+  });
+
+  cont.insertAdjacentHTML(
+    "beforeend",
+    `<button onclick="corregirExamen()" style="background-color: #28a745; color: white; margin-top: 30px;">📋 Finalizar examen</button>`
+  );
+}
+
+function actualizarContadorExamen() {
+  let respondidas = 0;
+  
+  examen.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="e${i}"]:checked`);
+    if (sel) {
+      respondidas++;
+    }
+  });
+  
+  const contador = document.querySelector('.contador');
+  if (contador) {
+    contador.textContent = `${respondidas}/40`;
+  }
+}
+
+function corregirExamen() {
+  let aciertos = 0;
+  let resultadosHTML = "";
+  
+  examen.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="e${i}"]:checked`);
+    const r = document.getElementById("re" + i);
+    
+    if (sel && sel.value === q.c) {
+      aciertos++;
+      r.textContent = "✔️ Correcta";
+      r.className = "correcta";
+    } else {
+      r.textContent = `❌ Incorrecta. La correcta es: ${q.o[q.c]}`;
+      r.className = "incorrecta";
+    }
+  });
+  
+  const porcentaje = Math.round((aciertos / examen.length) * 100);
+  const aprobado = porcentaje >= 80;
+  
+  resultadosHTML = `
+    <div class="resultado-final ${aprobado ? 'correcta' : 'incorrecta'}">
+      <h3>Resultado del Examen</h3>
+      <p>Has acertado: <strong>${aciertos} de ${examen.length}</strong></p>
+      <p>Porcentaje: <strong>${porcentaje}%</strong></p>
+      <p>Estado: <strong>${aprobado ? 'APROBADO ✅' : 'SUSPENDIDO ❌'}</strong></p>
+      ${aprobado ? '<p>¡Enhorabuena! Has superado el examen.</p>' : '<p>Necesitas al menos el 80% de respuestas correctas para aprobar.</p>'}
+    </div>
+  `;
+  
+  const cont = document.getElementById("test");
+  const finalizarBtn = cont.querySelector('button[onclick="corregirExamen()"]');
+  if (finalizarBtn) {
+    finalizarBtn.insertAdjacentHTML('beforebegin', resultadosHTML);
+    finalizarBtn.style.display = 'none';
+  }
+  
+  // Deshabilitar todas las opciones después de corregir
+  const todasLasOpciones = document.querySelectorAll('input[type="radio"]');
+  todasLasOpciones.forEach(opcion => {
+    opcion.disabled = true;
+  });
+}
+
+/* ===============================
+   MODO SIMULACIÓN (CON TIEMPO)
+================================ */
+let tiempoRestante = 40 * 60; // 40 minutos en segundos
+let intervaloSimulacion;
+
+function modoSimulacion() {
+  document.getElementById("inicio").style.display = "none";
+  limpiarVista();
+
+  const cont = document.getElementById("test");
+  cont.insertAdjacentHTML(
+    "beforeend",
+    `<button class="volver" onclick="volverInicio()">⬅ Volver al inicio</button>
+     <div class="temporizador" id="temporizador">⏱️ Tiempo restante: 40:00</div>
+     <div class="progreso modo-simulacion">Simulación de Examen: 40 preguntas <span class="contador">0/40</span></div>
+     <div class="instrucciones modo-simulacion">
+       <p><strong>Instrucciones para la simulación:</strong></p>
+       <p>• Tienes <strong>40 minutos</strong> para responder 40 preguntas.</p>
+       <p>• El tiempo se agotará automáticamente.</p>
+       <p>• Necesitas al menos 32 respuestas correctas (80%) para aprobar.</p>
+     </div>`
+  );
+
+  // Seleccionar 40 preguntas aleatorias sin repetir
+  const indicesAleatorios = [];
+  while (indicesAleatorios.length < 40 && indicesAleatorios.length < preguntas.length) {
+    const randomIndex = Math.floor(Math.random() * preguntas.length);
+    if (!indicesAleatorios.includes(randomIndex)) {
+      indicesAleatorios.push(randomIndex);
+    }
+  }
+  
+  examen = indicesAleatorios.map(index => ({...preguntas[index], indexOriginal: index}));
+
+  examen.forEach((q, i) => {
+    let bloque = `
+      <div class="pregunta">
+        <span class="numero-pregunta">${i + 1}</span>
+        <b>${q.p}</b>
+    `;
+    for (let k in q.o) {
+      bloque += `
+        <label class="respuesta">
+          <input type="radio" name="s${i}" value="${k}" onchange="actualizarContadorSimulacion()">
+          ${q.o[k]}
+        </label>
+      `;
+    }
+    bloque += `<div id="rs${i}"></div></div>`;
+    cont.insertAdjacentHTML("beforeend", bloque);
+  });
+
+  cont.insertAdjacentHTML(
+    "beforeend",
+    `<button onclick="finalizarSimulacion()" style="background-color: #dc3545; color: white; margin-top: 30px;">⏹️ Finalizar simulación</button>`
+  );
+
+  // Iniciar temporizador
+  tiempoRestante = 40 * 60;
+  actualizarTemporizador();
+  intervaloSimulacion = setInterval(() => {
+    tiempoRestante--;
+    actualizarTemporizador();
+    if (tiempoRestante <= 0) {
+      clearInterval(intervaloSimulacion);
+      finalizarSimulacion();
+    }
+  }, 1000);
+}
+
+function actualizarTemporizador() {
+  const minutos = Math.floor(tiempoRestante / 60);
+  const segundos = tiempoRestante % 60;
+  const tiempoFormateado = `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+  
+  const temporizador = document.getElementById("temporizador");
+  if (temporizador) {
+    temporizador.textContent = `⏱️ Tiempo restante: ${tiempoFormateado}`;
+    
+    if (tiempoRestante <= 300) { // 5 minutos o menos
+      temporizador.classList.add("tiempo-agotado");
+    } else {
+      temporizador.classList.remove("tiempo-agotado");
+    }
+  }
+}
+
+function actualizarContadorSimulacion() {
+  let respondidas = 0;
+  
+  examen.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="s${i}"]:checked`);
+    if (sel) {
+      respondidas++;
+    }
+  });
+  
+  const contador = document.querySelector('.contador');
+  if (contador) {
+    contador.textContent = `${respondidas}/40`;
+  }
+}
+
+function finalizarSimulacion() {
+  clearInterval(intervaloSimulacion);
+  
+  let aciertos = 0;
+  let resultadosHTML = "";
+  
+  examen.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="s${i}"]:checked`);
+    const r = document.getElementById("rs" + i);
+    
+    if (sel && sel.value === q.c) {
+      aciertos++;
+      r.textContent = "✔️ Correcta";
+      r.className = "correcta";
+    } else {
+      r.textContent = `❌ Incorrecta. La correcta es: ${q.o[q.c]}`;
+      r.className = "incorrecta";
+    }
+  });
+  
+  const porcentaje = Math.round((aciertos / examen.length) * 100);
+  const aprobado = porcentaje >= 80;
+  
+  resultadosHTML = `
+    <div class="resultado-final ${aprobado ? 'correcta' : 'incorrecta'}">
+      <h3>Resultado de la Simulación</h3>
+      <p>Has acertado: <strong>${aciertos} de ${examen.length}</strong></p>
+      <p>Porcentaje: <strong>${porcentaje}%</strong></p>
+      <p>Estado: <strong>${aprobado ? 'APROBADO ✅' : 'SUSPENDIDO ❌'}</strong></p>
+      ${aprobado ? '<p>¡Enhorabuena! Has superado la simulación.</p>' : '<p>Necesitas al menos el 80% de respuestas correctas para aprobar.</p>'}
+    </div>
+  `;
+  
+  const cont = document.getElementById("test");
+  const finalizarBtn = cont.querySelector('button[onclick="finalizarSimulacion()"]');
+  if (finalizarBtn) {
+    finalizarBtn.insertAdjacentHTML('beforebegin', resultadosHTML);
+    finalizarBtn.style.display = 'none';
+  }
+  
+  // Deshabilitar todas las opciones después de corregir
+  const todasLasOpciones = document.querySelectorAll('input[type="radio"]');
+  todasLasOpciones.forEach(opcion => {
+    opcion.disabled = true;
+  });
+  
+  // Actualizar temporizador
+  const temporizador = document.getElementById("temporizador");
+  if (temporizador) {
+    temporizador.textContent = "⏱️ Tiempo finalizado";
+  }
+}
+</script>
+
+</body>
+</html>
